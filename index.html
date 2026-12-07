@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MOCA TERAI PORTFOLIO</title>
+<meta name="description" content="寺井 萌香（テライ モカ）のポートフォリオ。グラフィックデザイン・イラスト・グッズ作成・Live2D。">
+<meta name="theme-color" content="#00CED1">
+<meta property="og:title" content="MOCA TERAI PORTFOLIO">
+<meta property="og:type" content="website">
+<meta property="og:description" content="グラフィックデザイン・イラスト・グッズ作成・Live2D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2300CED1'/%3E%3Cpath d='M32 8 56 32 32 56 8 32z' fill='none' stroke='%23000' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Barcode+128&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero-b.webp">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="is-loading">
+
+<!-- ローディング -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__in">
+    <p class="loader__logo sc">Moca Terai</p>
+    <p class="loader__txt">loading...<span id="loaderNum">0</span>%</p>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <p class="loader__code">portfolio</p>
+  </div>
+</div>
+
+<div class="frame" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i></i><span></span></div>
+
+<!-- ヘッダー -->
+<header class="hd" id="hd">
+  <a class="hd__logo" href="#home" aria-label="トップへ"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 37 20 20 37 3 20z"/><path d="M20 12 28 20 20 28 12 20z" class="in"/></svg><span class="sc">Moca Terai</span></a>
+  <nav class="nav" id="nav" aria-label="メインメニュー"></nav>
+  <p class="hd__meta"><i></i><span id="clock">00:00:00</span> JST</p>
+  <button class="burger" id="burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<!-- スマホ用メニュー -->
+<div class="menu" id="menu" aria-hidden="true">
+  <p class="menu__label">(menu)</p>
+  <ul class="menu__list" id="menuList"></ul>
+  <p class="menu__foot sc">Moca Terai Portfolio</p>
+</div>
+
+<ol class="pager" id="pager" aria-hidden="true"></ol>
+
+<main>
+  <!-- HOME -->
+  <section class="hero" id="home" data-nav="HOME">
+    <canvas class="hero__grid" id="grid" aria-hidden="true"></canvas>
+    <div class="hero__panel" aria-hidden="true"><i></i></div>
+    <div class="wavy" data-wavy aria-hidden="true"></div>
+    <p class="hero__side" aria-hidden="true">Illustration / Graphic Design / Goods / 2D Motion</p>
+
+    <div class="hero__copy">
+      <p class="hero__lead"><span>(portfolio)</span></p>
+      <h1 class="hero__ttl" aria-label="MOCA TERAI PORTFOLIO">
+        <span class="hero__l1 sc" data-split>Moca Terai</span>
+        <span class="hero__rule" aria-hidden="true"></span>
+        <span class="hero__l2 sc" data-split>portfolio</span>
+      </h1>
+
+      <div class="win hero__win" data-drag>
+        <div class="win__bar"><span class="win__name">index.txt</span><span class="win__x" aria-hidden="true"></span></div>
+        <ul class="hero__menu">
+          <li><a href="#profile"><i>◇</i>PROFILE</a></li>
+          <li><a href="#cat-graphic"><i>◇</i>GRAPHIC DESIGN</a></li>
+          <li><a href="#cat-illustration"><i>◇</i>ILLUSTRATION</a></li>
+          <li><a href="#cat-goods"><i>◇</i>GOODS PRODUCTION</a></li>
+          <li><a href="#cat-motion"><i>◇</i>2D MOTION</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="hero__fig" data-para="18">
+      <img src="assets/img/hero-b.webp" alt="ポートフォリオ用オリジナルキャラクターのイラスト" width="1149" height="989" fetchpriority="high">
+    </figure>
+
+    <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="badgeP" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+      <circle cx="100" cy="100" r="98"/>
+      <text><textPath href="#badgeP">MOCA TERAI ◇ PORTFOLIO ◇ MOCA TERAI ◇ PORTFOLIO ◇ </textPath></text>
+      <path class="badge__d" d="M100 62 138 100 100 138 62 100z"/>
+    </svg>
+
+    <div class="hero__foot" aria-hidden="true">
+      <p class="barcode">MOCATERAI</p>
+      <p class="hero__scroll"><span>scroll</span><i></i></p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__in"><span>PROFILE<i>◇</i>GRAPHIC DESIGN<i>◇</i>ILLUSTRATION<i>◇</i>GOODS PRODUCTION<i>◇</i>2D MOTION<i>◇</i></span><span>PROFILE<i>◇</i>GRAPHIC DESIGN<i>◇</i>ILLUSTRATION<i>◇</i>GOODS PRODUCTION<i>◇</i>2D MOTION<i>◇</i></span></div></div>
+
+  <!-- PROFILE -->
+  <section class="profile" id="profile" data-nav="PROFILE">
+    <div class="profile__in">
+      <div class="profile__txt">
+        <p class="label rv">(profile)</p>
+        <h2 class="pill-ttl rv"><span class="sc" data-split>Profile</span></h2>
+
+        <div class="profile__head rv">
+          <div class="win profile__photo" data-drag>
+            <div class="win__bar"><span class="win__name">profile.jpg</span><span class="win__x" aria-hidden="true"></span></div>
+            <img src="assets/img/profile-photo.webp" alt="寺井 萌香のプロフィール写真" width="700" height="832" loading="lazy" draggable="false">
+          </div>
+          <div class="profile__name">
+            <p class="profile__jp">寺井 萌香<small>（テライ モカ）</small></p>
+            <p class="profile__birth">1996.5.2 生まれ</p>
+            <p class="barcode" aria-hidden="true">19960502</p>
+          </div>
+        </div>
+
+        <p class="profile__skill rv">グラフィックデザイン・イラスト・グッズ作成・Live2D</p>
+
+        <dl class="profile__dl">
+          <div class="rv">
+            <dt>趣味・好きなもの：</dt>
+            <dd><ul class="chips"><li>アニメ・映画鑑賞</li><li>Vtuber</li><li>バイク</li><li>サバイバルゲーム</li><li>辛い食べ物</li></ul></dd>
+          </div>
+          <div class="rv">
+            <dt>主に使用する操作ツール：</dt>
+            <dd><ul class="chips chips--tool"><li>illustrator</li><li>CLIP STUDIO PAINT</li><li>Live2D Cubism</li></ul></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="profile__art rv rv--clip">
+        <div class="wavy" data-wavy aria-hidden="true"></div>
+        <figure data-para="10"><img src="assets/img/profile-illust.webp" alt="イラスト作品" width="1013" height="1184" loading="lazy"></figure>
+        <i class="dia dia--1"></i><i class="dia dia--2"></i><i class="dia dia--3"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS CATEGORY -->
+  <section class="cats" id="works" data-nav="WORKS">
+    <div class="cats__scan" aria-hidden="true"></div>
+    <div class="cats__in">
+      <div class="cats__left">
+        <p class="cats__label"><i></i>WORKS CATEGORY</p>
+        <ol class="cats__list" id="catsList"></ol>
+        <div class="cats__ctl">
+          <button type="button" id="catsPlay" class="cats__play" aria-label="自動再生の切り替え">PAUSE <b>❙❙</b></button>
+          <p class="cats__time" id="catsTime">00.00.00.00</p>
+        </div>
+      </div>
+      <div class="cats__stage" id="catsStage" aria-hidden="true"></div>
+      <div class="win cats__win" id="catsWin"></div>
+    </div>
+  </section>
+
+  <!-- 作品（data/works.js から描画） -->
+  <div id="worksRoot"></div>
+
+  <!-- THANK YOU -->
+  <section class="thanks" id="thanks" data-nav="THANK YOU">
+    <div class="wavy" data-wavy aria-hidden="true"></div>
+    <div class="thanks__in">
+      <h2 class="thanks__ttl sc rv" data-split>Thank You</h2>
+      <a class="btn rv" href="#home"><span>BACK TO TOP</span><b>↑</b></a>
+    </div>
+    <figure class="thanks__fig" data-para="14"><img src="assets/img/hero-a.webp" alt="ポートフォリオ用オリジナルキャラクターのイラスト" width="1227" height="1169" loading="lazy"></figure>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="marquee marquee--thin" aria-hidden="true"><div class="marquee__in"><span>THANK YOU<i>◇</i>MOCA TERAI PORTFOLIO<i>◇</i>THANK YOU<i>◇</i>MOCA TERAI PORTFOLIO<i>◇</i></span><span>THANK YOU<i>◇</i>MOCA TERAI PORTFOLIO<i>◇</i>THANK YOU<i>◇</i>MOCA TERAI PORTFOLIO<i>◇</i></span></div></div>
+  <div class="ft__in">
+    <p class="ft__copy">© MOCA TERAI</p>
+    <p class="barcode" aria-hidden="true">PORTFOLIO</p>
+  </div>
+  <!-- オーナー専用：ここを素早く3回タップ／クリックすると更新ページへ移動します -->
+  <button class="ft__secret" id="secret" type="button" tabindex="-1" aria-hidden="true"></button>
+</footer>
+
+<!-- 画像ビューア -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="画像ビューア" hidden>
+  <div class="lb__top"><p class="lb__ttl" id="lbTtl"></p><p class="lb__cnt" id="lbCnt"></p><button class="lb__x" id="lbX" type="button" aria-label="閉じる"></button></div>
+  <button class="lb__nav lb__nav--p" id="lbP" type="button" aria-label="前の画像">←</button>
+  <figure class="lb__fig" id="lbFig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb__nav lb__nav--n" id="lbN" type="button" aria-label="次の画像">→</button>
+</div>
+
+<div class="preview-bar" id="previewBar" hidden>プレビュー表示中（この端末に保存された未公開の内容です）<a href="index.html">通常表示に戻る</a></div>
+<noscript><p style="padding:2rem;text-align:center">作品一覧の表示には JavaScript を有効にしてください。</p></noscript>
+
+<script>
+/* 作品データ → メインスクリプトの順に読み込み（更新がすぐ反映されるよう、データは1分単位でキャッシュを切り替え） */
+(function(){
+  function load(src,cb){var s=document.createElement('script');s.src=src;s.onload=s.onerror=cb;document.head.appendChild(s);}
+  load('data/works.js?v='+Math.floor(Date.now()/60000),function(){load('js/main.js?v=1',function(){});});
+})();
+</script>
+</body>
+</html>

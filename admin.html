@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>作品の更新｜MOCA TERAI PORTFOLIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IBM+Plex+Mono:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header class="top">
+  <p class="top__logo"><span>Moca Terai</span> 作品の更新</p>
+  <p class="top__state" id="state" hidden></p>
+  <div class="top__btns">
+    <a class="b b--line" href="index.html" id="siteLink">サイトを見る</a>
+    <button class="b b--line" type="button" id="logout" hidden>切断</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 接続 -->
+  <section class="card" id="viewLogin">
+    <h1 class="h1">オーナー専用ページ</h1>
+    <p class="lead">作品の追加・編集・削除ができます。公開サイトへ反映するには、このリポジトリに書き込める GitHub のアクセストークンが必要です（トークンを持たない人は更新できません）。</p>
+    <form id="loginForm" class="form" autocomplete="off">
+      <label class="f"><span class="f__l">GitHub アクセストークン</span>
+        <input type="password" id="token" placeholder="github_pat_..." autocomplete="off" spellcheck="false" required>
+        <span class="f__h">Fine-grained トークンを、このサイトのリポジトリだけに限定し「Contents：Read and write」の権限で作成してください。</span></label>
+      <label class="chk"><input type="checkbox" id="remember"><span>この端末にトークンを保存する（共用のパソコンではオフにしてください）</span></label>
+      <details class="adv" id="adv"><summary>リポジトリの設定（通常は自動で入ります）</summary>
+        <div class="grid2">
+          <label class="f"><span class="f__l">ユーザー名（owner）</span><input type="text" id="owner" spellcheck="false" required></label>
+          <label class="f"><span class="f__l">リポジトリ名</span><input type="text" id="repo" spellcheck="false" required></label>
+          <label class="f"><span class="f__l">ブランチ（空欄＝既定のブランチ）</span><input type="text" id="branch" spellcheck="false" placeholder="main"></label>
+          <label class="f"><span class="f__l">サイトのフォルダ（空欄＝リポジトリ直下）</span><input type="text" id="dir" spellcheck="false" placeholder="例：docs"></label>
+        </div></details>
+      <p class="err" id="loginErr" role="alert" hidden></p>
+      <div class="row">
+        <button class="b b--main" type="submit" id="loginBtn">接続する</button>
+        <button class="b b--line" type="button" id="trialBtn">お試しモード（公開せずに操作を試す）</button>
+      </div>
+    </form>
+    <details class="help"><summary>トークンの作り方</summary>
+      <ol>
+        <li>GitHub にログインし、<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained personal access token の作成画面</a>を開きます。</li>
+        <li>「Repository access」で <b>Only select repositories</b> を選び、このサイトのリポジトリだけを指定します。</li>
+        <li>「Permissions → Repository permissions」で <b>Contents</b> を <b>Read and write</b> にします。</li>
+        <li>有効期限を設定して作成し、表示されたトークンをこの画面に貼り付けます。</li>
+      </ol></details>
+  </section>
+
+  <!-- 作品一覧 -->
+  <section id="viewMain" hidden>
+    <div class="bar">
+      <h1 class="h1">作品一覧 <small id="count"></small></h1>
+      <div class="row">
+        <a class="b b--line" href="index.html?preview=1" target="_blank" rel="noopener" id="previewLink" hidden>プレビューを見る</a>
+        <button class="b b--line" type="button" id="resetTrial" hidden>お試しデータを消す</button>
+        <button class="b b--main" type="button" id="addBtn">＋ 新しい作品を追加</button>
+      </div>
+    </div>
+    <p class="note" id="trialNote" hidden>お試しモードです。内容はこの端末のブラウザーにだけ保存され、公開サイトには反映されません。</p>
+    <div id="list"></div>
+  </section>
+</main>
+
+<!-- 編集フォーム -->
+<dialog class="dlg" id="dlg">
+  <form id="editForm" class="form" novalidate>
+    <div class="dlg__hd"><h2 id="dlgTtl">作品を追加</h2><button class="x" type="button" id="dlgX" aria-label="閉じる"></button></div>
+    <div class="dlg__bd">
+      <div class="f"><span class="f__l">画像 <b class="req">必須</b> <small id="imgCount"></small></span>
+        <label class="drop" id="drop"><input type="file" id="files" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+          <span><b>クリックして選択</b> またはここへドラッグ＆ドロップ</span><small>5枚までアップロードできます（JPEG／PNG／WebP／GIF）。大きい画像は自動で縮小されます。</small></label>
+        <ul class="thumbs" id="thumbs"></ul></div>
+      <label class="f"><span class="f__l">カテゴリー <b class="req">必須</b></span><select id="fCat" required></select></label>
+      <label class="f" id="newGenreWrap" hidden><span class="f__l">新しいジャンル名</span><input type="text" id="fNewGenre" maxlength="40"></label>
+      <label class="f"><span class="f__l">タイトル <b class="req">必須</b></span><input type="text" id="fTitle" maxlength="120" required></label>
+      <label class="f"><span class="f__l">クライアント <b class="req">必須</b></span><select id="fClient" required></select></label>
+      <label class="f" id="newClientWrap" hidden><span class="f__l">新しいクライアント名</span><input type="text" id="fNewClient" maxlength="40"></label>
+      <label class="f"><span class="f__l">説明</span><textarea id="fDesc" rows="7" maxlength="2000"></textarea></label>
+      <p class="err" id="editErr" role="alert" hidden></p>
+    </div>
+    <div class="dlg__ft"><button class="b b--line" type="button" id="cancelBtn">キャンセル</button><button class="b b--main" type="submit" id="saveBtn">保存して公開</button></div>
+  </form>
+</dialog>
+
+<div class="busy" id="busy" hidden><div><i></i><p id="busyTxt">処理中…</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data/works.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
